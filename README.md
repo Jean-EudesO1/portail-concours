@@ -2,6 +2,8 @@
 
 Portail web pour déposer un dossier de concours, suivre son avancement et le traiter côté établissement.
 
+**Voir le site : https://portail-concours.onrender.com** (la première visite peut prendre environ une minute, le temps que l'hébergement gratuit se réveille)
+
 Projet de démonstration : l'« École Lagune du Numérique » et tous les candidats sont fictifs.
 
 ![Page d'accueil du portail avec les trois cycles présentés en chemises de couleur](docs/captures/accueil.png)
