@@ -4,6 +4,8 @@ Portail web pour déposer un dossier de concours, suivre son avancement et le tr
 
 Projet de démonstration : l'« École Lagune du Numérique » et tous les candidats sont fictifs.
 
+![Page d'accueil du portail avec les trois cycles présentés en chemises de couleur](docs/captures/accueil.png)
+
 ## Fonctionnalités
 
 **Candidat**
@@ -14,6 +16,10 @@ Projet de démonstration : l'« École Lagune du Numérique » et tous les candi
 **Équipe**
 - Liste des dossiers avec recherche (sans tenir compte des accents), filtres et export CSV
 - Changement de statut avec un message visible par le candidat, et historique
+
+| Récépissé du candidat | Espace équipe |
+| --- | --- |
+| ![Récépissé tamponné avec le numéro de dossier](docs/captures/recepisse.png) | ![Liste des dossiers avec filtres et statuts](docs/captures/espace-equipe.png) |
 
 ## Sécurité et données personnelles
 
