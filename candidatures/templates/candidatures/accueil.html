@@ -1,0 +1,47 @@
+{% extends "candidatures/base.html" %}
+{% block robots %}<meta name="description" content="Déposez votre dossier de concours en ligne et suivez son avancement jusqu'à la réponse.">{% endblock %}
+{% block page %}
+<div class="cadre ouverture">
+  <div class="intro">
+    <h1>Déposez votre dossier de concours sans faire la queue</h1>
+    <p>Remplissez-le en ligne, joignez vos pièces, puis suivez son avancement jusqu'à la réponse.</p>
+    <div class="actions">
+      <a class="bouton" href="{% url 'inscription' %}">Déposer un dossier</a>
+      <a href="{% url 'suivi' %}">Suivre mon dossier</a>
+    </div>
+  </div>
+  <div class="chemises" aria-label="Les trois cycles">
+    <details class="chemise" name="cycle" open>
+      <summary><span class="duree">3 ans</span><h2>Cycle licence</h2><span class="acces">Accessible dès le bac</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+      <div class="feuille"><div><p>Choisissez une spécialité :</p><ul><li>Économie numérique</li><li>Web et images numériques</li><li>Réseaux et télécommunications</li><li>Développement d'applications, à partir de bac + 2</li></ul></div></div>
+    </details>
+    <details class="chemise verte" name="cycle">
+      <summary><span class="duree">3 ans</span><h2>Cycle ingénieur</h2><span class="acces">Accessible après une licence</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+      <div class="feuille"><div><p>Une formation complète en développement, réseaux et systèmes d'information, pour devenir ingénieur logiciel, architecte réseau ou chef de projet.</p></div></div>
+    </details>
+    <details class="chemise jaune" name="cycle">
+      <summary><span class="duree">2 ans</span><h2>Cycle master</h2><span class="acces">Accessible après une licence</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+      <div class="feuille"><div><p>Une spécialisation en intelligence artificielle, cybersécurité, science des données ou management des systèmes d'information.</p></div></div>
+    </details>
+  </div>
+</div>
+<section class="parcours"><div class="cadre">
+  <h2>Du dépôt à la réponse</h2>
+  <ol>
+    <li><h3>Vous déposez</h3><p>Vos informations, votre parcours et vos pièces. Une pièce manque ? Vous l'ajouterez plus tard.</p></li>
+    <li><h3>Nous vérifions</h3><p>Si quelque chose manque, vous le voyez sur votre dossier et vous le complétez en ligne.</p></li>
+    <li><h3>Vous recevez la réponse</h3><p>Elle s'affiche sur votre dossier, avec votre numéro et votre email.</p></li>
+  </ol>
+</div></section>
+<section class="cadre pieces-utiles">
+  <div><h2>Les pièces à préparer</h2><p>Scannez-les ou photographiez-les bien à plat avant de commencer.</p></div>
+  <ul>
+    <li>Photo d'identité <span class="discret">JPG ou PNG</span></li>
+    <li>Extrait de naissance <span class="discret">PDF</span></li>
+    <li>Diplôme ou attestation <span class="discret">PDF</span></li>
+    <li>Certificat de nationalité <span class="discret">PDF</span></li>
+    <li>Lettre de motivation <span class="discret">PDF</span></li>
+    <li>CV, facultatif <span class="discret">PDF</span></li>
+  </ul>
+</section>
+{% endblock %}

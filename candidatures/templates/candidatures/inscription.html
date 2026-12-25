@@ -1,0 +1,32 @@
+{% extends "candidatures/base.html" %}
+{% load static %}
+{% block titre %}Déposer un dossier{% endblock %}
+{% block contenu %}
+<h1>Déposer un dossier</h1>
+{% if form.errors %}
+<div class="alerte" role="alert"><strong>Votre dossier n'est pas encore déposé. À corriger :</strong>
+  <ul>{% for champ in form %}{% for e in champ.errors %}<li><a href="#{{ champ.id_for_label }}">{{ champ.label|capfirst }}</a> : {{ e }}</li>{% endfor %}{% endfor %}</ul></div>
+{% endif %}
+<ol class="etapes" hidden>{% for e in form.etapes %}<li>{{ forloop.counter }}. {{ e.titre }}</li>{% endfor %}</ol>
+<form class="formulaire" method="post" enctype="multipart/form-data" data-inscription>
+  {% csrf_token %}
+  {% for e in form.etapes %}
+  <fieldset data-etape>
+    <legend tabindex="-1">{{ e.titre }}</legend>
+    {% if e.pieces %}
+    <p>{% if MODE_DEMO %}Sur cette démonstration, aucun fichier n'est envoyé : cochez les pièces à simuler.{% endif %} Vous pourrez ajouter celles qui manquent après le dépôt.</p>
+    {% include "candidatures/_pieces.html" with champs=e.champs %}
+    {% else %}
+    <div class="grille">{% for champ in e.champs %}{% include "candidatures/_champ.html" %}{% endfor %}</div>
+    {% endif %}
+  </fieldset>
+  {% endfor %}
+  <div class="actions">
+    <button type="button" class="bouton clair" data-precedent hidden>Revenir</button>
+    <button type="button" class="bouton" data-suivant hidden>Continuer</button>
+    <button type="submit" class="bouton">Déposer mon dossier</button>
+  </div>
+</form>
+{{ acces|json_script:"acces" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'candidatures/inscription.js' %}" defer></script>{% endblock %}

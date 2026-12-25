@@ -1,0 +1,12 @@
+<div class="liste-pieces">
+{% for champ in champs %}
+  <div class="piece">
+    {% if MODE_DEMO %}
+    <span class="libelle">{{ champ.label }}{% if champ.name == "piece_cv" %} <span class="aide">(facultatif)</span>{% endif %}</span>
+    <label class="bascule" for="{{ champ.id_for_label }}">{{ champ }} Joindre un exemple<span class="evitement"> pour {{ champ.label }}</span></label>
+    {% else %}
+    {% include "candidatures/_champ.html" with large=True %}
+    {% endif %}
+  </div>
+{% endfor %}
+</div>

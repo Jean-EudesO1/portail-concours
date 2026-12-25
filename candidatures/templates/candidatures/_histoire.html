@@ -1,0 +1,3 @@
+<ol class="histoire">
+{% for e in c.evenements.all %}<li><strong>{{ e.get_statut_display }}</strong><time datetime="{{ e.date|date:'c' }}">{{ e.date|date:"j F Y à H:i" }}</time>{% if e.note %}<p>{{ e.note }}</p>{% endif %}</li>{% endfor %}
+</ol>

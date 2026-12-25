@@ -1,0 +1,42 @@
+{% extends "candidatures/base.html" %}
+{% load static %}
+{% block titre %}Dossier {{ c.numero }}{% endblock %}
+{% block contenu %}
+<article class="recepisse">
+  <header>
+    <h1>Récépissé de dépôt</h1>
+    <p class="numero">{{ c.numero }}</p>
+    <p class="discret">Gardez ce numéro : il vous servira, avec votre email, à retrouver ce dossier.</p>
+  </header>
+  <p class="tampon {{ c.statut }}">{{ c.get_statut_display }}<small>{{ c.evenements.last.date|date:"d/m/Y" }}</small></p>
+  <dl class="fiche">
+    <div><dt>Candidat</dt><dd>{{ c.nom_complet }}</dd></div>
+    <div><dt>Déposé le</dt><dd>{{ c.cree_le|date:"j F Y à H:i" }}</dd></div>
+    <div><dt>Email</dt><dd>{{ c.email }}</dd></div>
+    <div><dt>Téléphone</dt><dd>{{ c.telephone }}</dd></div>
+    <div><dt>Cycle</dt><dd>{{ c.get_cycle_display }}</dd></div>
+    <div><dt>{% if c.specialite %}Spécialité{% else %}Niveau d'études{% endif %}</dt><dd>{% if c.specialite %}{{ c.get_specialite_display }}{% else %}{{ c.get_niveau_display }}{% endif %}</dd></div>
+  </dl>
+</article>
+<div class="actions sans-impression bloc"><button class="bouton clair" type="button" data-imprimer hidden>Imprimer le récépissé</button></div>
+<section class="bloc sans-impression">
+  <h2>Avancement</h2>
+  {% include "candidatures/_histoire.html" %}
+</section>
+<section class="bloc sans-impression">
+  <h2>Vos pièces</h2>
+  <div class="panneau">
+    <div class="liste-pieces">{% for p in c.pieces %}{% if p.document or not form %}<div class="piece"><span class="libelle">{{ p.libelle }}</span>{% if p.document %}<span class="etat-ok">Fournie</span>{% elif p.obligatoire %}<span class="etat-non">Manquante</span>{% else %}<span class="discret">Facultative</span>{% endif %}</div>{% endif %}{% endfor %}</div>
+    {% if form %}
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <h3>À ajouter</h3>
+      {% for e in form.non_field_errors %}<p class="alerte" role="alert">{{ e }}</p>{% endfor %}
+      {% include "candidatures/_pieces.html" with champs=form.champs_pieces %}
+      <div class="actions bloc"><button class="bouton">Ajouter ces pièces</button></div>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'candidatures/imprimer.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,5 @@
+<div class="champ{% if large %} large{% endif %}">
+  <label for="{{ champ.id_for_label }}">{{ champ.label|capfirst }}{% if facultatif %} <span class="aide">(facultatif)</span>{% endif %}</label>
+  {{ champ }}
+  <div id="aide_{{ champ.name }}">{% if champ.help_text %}<span class="aide">{{ champ.help_text }}</span>{% endif %}{% for e in champ.errors %} <span class="erreur">{{ e }}</span>{% endfor %}</div>
+</div>

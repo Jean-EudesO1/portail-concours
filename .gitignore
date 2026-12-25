@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.sqlite3*
+fichiers_prives/
+media/
+staticfiles/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+.idea/
+.vscode/

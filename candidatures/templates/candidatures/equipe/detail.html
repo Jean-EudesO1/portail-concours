@@ -1,0 +1,33 @@
+{% extends "candidatures/base.html" %}
+{% block titre %}{{ c.nom_complet }}{% endblock %}
+{% block largeur %}cadre{% endblock %}
+{% block contenu %}
+<p><a href="{% url 'equipe_liste' %}">Tous les dossiers</a></p>
+<div class="traitement">
+  <div class="colonne">
+    <section class="panneau">
+      <div class="identite"><span class="initiales" aria-hidden="true">{{ c.initiales }}</span><div><h1>{{ c.nom_complet }}</h1><p>{{ c.numero }}</p></div></div>
+      <dl class="fiche">
+        <div><dt>Email</dt><dd>{{ c.email }}</dd></div>
+        <div><dt>Téléphone</dt><dd>{{ c.telephone }}</dd></div>
+        <div><dt>Naissance</dt><dd>{{ c.date_naissance|date:"j F Y" }}, {{ c.lieu_naissance }}</dd></div>
+        <div><dt>Niveau d'études</dt><dd>{{ c.get_niveau_display }}</dd></div>
+        <div><dt>Établissement</dt><dd>{{ c.etablissement }}</dd></div>
+        <div><dt>Choix</dt><dd>{{ c.get_cycle_display }}{% if c.specialite %}, {{ c.get_specialite_display }}{% endif %}</dd></div>
+      </dl>
+    </section>
+    <section class="panneau"><h2>Pièces</h2>
+      <div class="liste-pieces">{% for p in c.pieces %}<div class="piece"><span class="libelle">{{ p.libelle }}</span>{% if p.document.fichier %}<a href="{% url 'equipe_piece' c.jeton p.type %}">Télécharger</a>{% elif p.document %}<span class="etat-ok">Exemple joint</span>{% elif p.obligatoire %}<span class="etat-non">Manquante</span>{% else %}<span class="discret">Facultative</span>{% endif %}</div>{% endfor %}</div>
+    </section>
+  </div>
+  <div class="colonne">
+    <form class="panneau" method="post">{% csrf_token %}
+      <h2>Décision</h2>
+      <p><span class="etat {{ c.statut }}">{{ c.get_statut_display }}</span></p>
+      {% for champ in form %}{% include "candidatures/_champ.html" %}{% endfor %}
+      <button class="bouton">Enregistrer le statut</button>
+    </form>
+    <section class="panneau"><h2>Historique</h2>{% include "candidatures/_histoire.html" %}<p><a href="{{ c.get_absolute_url }}">Voir comme le candidat</a></p></section>
+  </div>
+</div>
+{% endblock %}

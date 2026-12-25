@@ -1,0 +1,18 @@
+{% extends "candidatures/base.html" %}
+{% block titre %}Espace équipe{% endblock %}
+{% block contenu %}
+<h1>Espace équipe</h1>
+{% if MODE_DEMO %}
+<form class="formulaire" method="post" action="{% url 'entrer_demo' %}">{% csrf_token %}
+  <p>Entrez avec le compte de démonstration pour traiter dix dossiers fictifs, et celui que vous avez déposé. Vos essais ne sont visibles que par vous.</p>
+  <div class="actions"><button class="bouton">Entrer dans la démonstration</button></div>
+</form>
+{% else %}
+<form class="formulaire" method="post">{% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="alerte" role="alert">{{ e }}</p>{% endfor %}
+  <div class="grille">{% for champ in form %}{% include "candidatures/_champ.html" %}{% endfor %}</div>
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="actions"><button class="bouton">Se connecter</button></div>
+</form>
+{% endif %}
+{% endblock %}

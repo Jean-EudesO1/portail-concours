@@ -1,0 +1,11 @@
+{% extends "candidatures/base.html" %}
+{% block titre %}Suivre mon dossier{% endblock %}
+{% block contenu %}
+<h1>Suivre mon dossier</h1>
+<form class="formulaire" method="post">
+  {% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="alerte" role="alert">{{ e }}</p>{% endfor %}
+  <div class="grille">{% for champ in form %}{% include "candidatures/_champ.html" %}{% endfor %}</div>
+  <div class="actions"><button class="bouton">Voir mon dossier</button></div>
+</form>
+{% endblock %}

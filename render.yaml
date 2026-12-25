@@ -1,0 +1,16 @@
+# Démonstration sur l'offre gratuite de Render. La base SQLite y est temporaire, ce qui convient :
+# les dossiers de démonstration sont de toute façon effacés après 24 heures.
+services:
+  - type: web
+    name: portail-concours
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: python manage.py migrate --no-input && gunicorn portail.wsgi --workers 1 --threads 4
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MODE_DEMO
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.13.5"

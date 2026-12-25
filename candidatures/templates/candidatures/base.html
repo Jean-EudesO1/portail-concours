@@ -1,0 +1,41 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Concours d'entrée{% endblock %} | {{ ECOLE }}</title>
+  {% block robots %}<meta name="robots" content="noindex">{% endblock %}
+  <link rel="icon" href="{% static 'candidatures/icone.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'candidatures/style.css' %}">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  {% if MODE_DEMO %}
+  <div class="bandeau sans-impression"><p class="cadre"><strong>Projet de démonstration.</strong> L'école et les candidats sont fictifs. N'entrez pas de vraies informations : tout est effacé après 24 heures.</p></div>
+  {% endif %}
+  <header class="entete">
+    <div class="cadre">
+      <a class="marque" href="{% url 'accueil' %}">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#1c2a6b" d="M2 7h11l3 4h14v17H2z"/><path fill="#f7d774" d="M5 14h22v11H5z"/></svg>
+        {{ ECOLE }}
+      </a>
+      <nav aria-label="Navigation principale">
+        {% url 'inscription' as u %}<a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>Déposer un dossier</a>
+        {% url 'suivi' as u %}<a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>Suivre mon dossier</a>
+        {% url 'equipe_liste' as u %}<a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>Espace équipe</a>
+      </nav>
+      {% if user.is_staff %}<form method="post" action="{% url 'quitter' %}">{% csrf_token %}<button class="lien">Se déconnecter</button></form>{% endif %}
+    </div>
+  </header>
+  <main id="contenu">
+    {% block page %}
+    <div class="{% block largeur %}etroit{% endblock %} page">
+      {% for m in messages %}<p class="message" role="status">{{ m }}</p>{% endfor %}
+      {% block contenu %}{% endblock %}
+    </div>
+    {% endblock %}
+  </main>
+  <footer class="pied"><div class="cadre"><p>{% if MODE_DEMO %}{{ ECOLE }} n'existe pas. Ce portail est un projet de Jean-Eudes Aka.{% else %}{{ ECOLE }}{% endif %}</p></div></footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
